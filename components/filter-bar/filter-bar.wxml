@@ -1,0 +1,36 @@
+<!-- components/filter-bar/filter-bar.wxml -->
+<view class="filter-bar">
+  <view class="filter-header">
+    <text class="filter-title">筛选条件</text>
+    <view class="filter-actions">
+      <button class="btn btn-secondary btn-small" bindtap="onReset">重置</button>
+      <button class="btn btn-primary btn-small" bindtap="onSearch">查询</button>
+    </view>
+  </view>
+  
+  <view class="filter-content">
+    <view class="filter-group">
+      <text class="filter-label">基金范围</text>
+      <picker 
+        range="{{rangeOptions}}" 
+        value="{{rangeIndex}}" 
+        bindchange="onRangeChange"
+        class="filter-picker"
+      >
+        <view class="filter-value">{{rangeOptions[rangeIndex]}}</view>
+      </picker>
+    </view>
+    
+    <view class="filter-group">
+      <text class="filter-label">基金类型</text>
+      <picker 
+        range="{{typeOptions}}" 
+        value="{{typeIndex}}" 
+        bindchange="onTypeChange"
+        class="filter-picker"
+      >
+        <view class="filter-value">{{typeOptions[typeIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+</view>

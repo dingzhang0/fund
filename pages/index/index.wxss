@@ -1,0 +1,485 @@
+/* pages/index/index.wxss - 调整对齐 */
+
+.page-container {
+  padding: 32rpx 20rpx 100rpx; /* 减少左右内边距 */
+  min-height: 100vh;
+  background-color: #f7f9fb;
+}
+
+/* 搜索框区域 */
+.search-section {
+  margin-bottom: 32rpx;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  height: 96rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+  margin-bottom: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.search-input .placeholder {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.btn-add {
+  background-color: #1890ff;
+  color: white;
+  padding: 0 40rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-left: 16rpx;
+  transition: all 0.2s;
+}
+
+.btn-add:active {
+  background-color: #096dd9;
+  transform: scale(0.98);
+}
+
+.btn-add.btn-disabled {
+  background-color: #d9d9d9;
+  color: #bfbfbf;
+  pointer-events: none;
+}
+
+.search-tips {
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+  display: block;
+  padding: 0 20rpx;
+}
+
+/* 基金列表区域 */
+.fund-list {
+  background-color: white;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+/* 表头 */
+.list-header {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  background-color: #f8f9fa;
+  border-bottom: 1rpx solid #f0f0f0;
+  padding: 0 20rpx; /* 与内容列对齐 */
+}
+
+.header-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.header-text {
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.fund-info {
+  width: 42%; /* 固定宽度确保对齐 */
+  min-width: 300rpx;
+}
+
+.fund-data {
+  width: 32%; /* 向左移动，增加宽度 */
+  min-width: 220rpx;
+  padding-left: 10rpx; /* 减少左侧内边距 */
+}
+
+.fund-actions {
+  width: 26%; /* 向左移动，增加宽度 */
+  min-width: 180rpx;
+  padding-left: 0; /* 移除左侧内边距 */
+}
+
+/* 列表内容 */
+.list-body {
+  max-height: calc(100vh - 380rpx);
+  padding: 0 20rpx; /* 与表头对齐 */
+}
+
+.fund-item {
+  display: flex;
+  align-items: center;
+  min-height: 140rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.fund-item:last-child {
+  border-bottom: none;
+}
+
+.fund-item.top-item {
+  background-color: #f0f9ff;
+  margin: 0 -20rpx;
+  padding: 24rpx 20rpx;
+  border-radius: 0;
+  border-left: 4rpx solid #1890ff;
+}
+
+/* 单元格通用样式 */
+.cell {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.cell-content {
+  width: 100%;
+}
+
+/* 第一列：基金信息 */
+.fund-info .cell-content {
+  position: relative;
+  padding-right: 80rpx; /* 为置顶标签留出空间 */
+}
+
+.fund-name {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.4;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-height: 78rpx; /* 两行高度 */
+  margin-bottom: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.fund-name.expanded {
+  -webkit-line-clamp: unset;
+  max-height: none;
+}
+
+.fund-code {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.top-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #1890ff;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 10rpx;
+  font-weight: normal;
+}
+
+/* 第二列：估值信息 */
+.fund-data .cell-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 向左对齐 */
+  justify-content: center;
+  padding-left: 0; /* 移除左侧内边距 */
+}
+
+.fund-value {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 6rpx;
+  transition: color 0.3s;
+}
+
+.positive {
+  color: #ff4d4f;
+}
+
+.negative {
+  color: #52c41a;
+}
+
+.neutral {
+  color: #8c8c8c;
+}
+
+.fund-time {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 第三列：操作 */
+.fund-actions .cell-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* 向左对齐 */
+  padding-left: 0; /* 移除左侧内边距 */
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 8rpx;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 80rpx;
+}
+
+.set-top {
+  color: #1890ff;
+  background-color: #f0f9ff;
+  border: 1rpx solid #91d5ff;
+}
+
+.set-top.active {
+  color: #666;
+  background-color: #f5f5f5;
+  border: 1rpx solid #d9d9d9;
+}
+
+.delete {
+  color: #ff4d4f;
+  background-color: #fff2f0;
+  border: 1rpx solid #ffccc7;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* 全名展示层 */
+.full-name-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.full-name-content {
+  background-color: white;
+  border-radius: 24rpx;
+  padding: 48rpx;
+  width: 80%;
+  max-width: 600rpx;
+  text-align: center;
+  animation: slideUp 0.3s ease;
+}
+
+.full-name-title {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 32rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.full-name-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 24rpx;
+  word-break: break-all;
+  text-align: left;
+}
+
+.full-name-code {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.full-name-close {
+  background-color: #1890ff;
+  color: white;
+  padding: 20rpx 40rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.full-name-close:active {
+  background-color: #096dd9;
+  transform: scale(0.98);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.empty-subtext {
+  font-size: 26rpx;
+  color: #bfbfbf;
+}
+
+/* 加载动画 */
+.loading-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 响应式调整 */
+@media (max-width: 375px) {
+  .page-container {
+    padding: 24rpx 16rpx 80rpx;
+  }
+  
+  .list-header,
+  .list-body {
+    padding: 0 16rpx;
+  }
+  
+  .fund-item.top-item {
+    margin: 0 -16rpx;
+    padding: 20rpx 16rpx;
+  }
+  
+  .fund-info {
+    width: 44%;
+    min-width: 260rpx;
+  }
+  
+  .fund-data {
+    width: 32%;
+    min-width: 200rpx;
+  }
+  
+  .fund-actions {
+    width: 24%;
+    min-width: 160rpx;
+  }
+  
+  .fund-name {
+    font-size: 26rpx;
+    max-height: 72rpx;
+  }
+  
+  .fund-value {
+    font-size: 30rpx;
+  }
+  
+  .fund-time {
+    font-size: 22rpx;
+  }
+  
+  .action-btn {
+    font-size: 22rpx;
+    padding: 4rpx 8rpx;
+    min-width: 70rpx;
+  }
+  
+  .top-tag {
+    font-size: 18rpx;
+    padding: 2rpx 8rpx;
+  }
+  
+  .full-name-content {
+    width: 85%;
+    padding: 40rpx;
+  }
+  
+  .full-name-text {
+    font-size: 26rpx;
+  }
+}

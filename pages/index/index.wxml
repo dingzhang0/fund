@@ -1,0 +1,122 @@
+<!-- pages/index/index.wxml - 调整对齐 -->
+<view class="page-container">
+  <!-- 搜索框 -->
+  <view class="search-section">
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="输入6位基金代码"
+        placeholder-class="placeholder"
+        type="number"
+        maxlength="6"
+        value="{{searchCode}}"
+        bindinput="onSearchInput"
+        bindconfirm="onConfirmAdd"
+      />
+      <view 
+        class="btn-add {{!isValidCode ? 'btn-disabled' : ''}}" 
+        bindtap="onAddFund"
+      >
+        添加
+      </view>
+    </view>
+    <text class="search-tips">数据来自天天基金网，每3秒自动刷新</text>
+  </view>
+
+  <!-- 基金列表 -->
+  <view class="fund-list">
+    <!-- 表头 -->
+    <view class="list-header">
+      <view class="header-cell fund-info">
+        <text class="header-text">基金名称</text>
+      </view>
+      <view class="header-cell fund-data">
+        <text class="header-text">估值信息</text>
+      </view>
+      <view class="header-cell fund-actions">
+        <text class="header-text">操作</text>
+      </view>
+    </view>
+
+    <!-- 列表内容 -->
+    <scroll-view class="list-body" scroll-y>
+      <block wx:if="{{fundList.length > 0}}">
+        <block wx:for="{{fundList}}" wx:key="fundcode">
+          <view class="fund-item {{item.isTop ? 'top-item' : ''}}">
+            <!-- 第一列：基金信息 -->
+            <view class="cell fund-info" bindtap="onShowFullName" data-index="{{index}}">
+              <view class="cell-content">
+                <view class="fund-name {{expandedIndex === index ? 'expanded' : ''}}">{{item.name}}</view>
+                <view class="fund-code">{{item.fundcode}}</view>
+                <view wx:if="{{item.isTop}}" class="top-tag">置顶</view>
+              </view>
+            </view>
+            
+            <!-- 第二列：估值信息 -->
+            <view class="cell fund-data">
+              <view class="cell-content">
+                <view class="fund-value {{item.rise > 0 ? 'positive' : item.rise < 0 ? 'negative' : 'neutral'}}">
+                  {{item.gszzl}}%
+                </view>
+                <view class="fund-time">{{item.gztime}}</view>
+              </view>
+            </view>
+            
+            <!-- 第三列：操作 -->
+            <view class="cell fund-actions">
+              <view class="cell-content">
+                <view class="action-buttons">
+                  <view 
+                    class="action-btn set-top {{item.isTop ? 'active' : ''}}" 
+                    data-index="{{index}}"
+                    bindtap="{{item.isTop ? 'onCancelTop' : 'onSetTop'}}"
+                  >
+                    {{item.isTop ? '取消置顶' : '置顶'}}
+                  </view>
+                  <view 
+                    class="action-btn delete" 
+                    data-index="{{index}}"
+                    bindtap="onDeleteFund"
+                  >
+                    删除
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </block>
+
+      <!-- 空状态 -->
+      <block wx:else>
+        <view class="empty-state">
+          <view class="empty-icon">📊</view>
+          <text class="empty-text">暂无基金数据</text>
+          <text class="empty-subtext">请添加基金代码开始监控</text>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 加载提示 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+
+  <!-- 全名展示层 -->
+  <view 
+    wx:if="{{showFullName && currentFundName}}" 
+    class="full-name-layer" 
+    bindtap="onHideFullName"
+  >
+    <view class="full-name-content" catchtap="stopPropagation">
+      <view class="full-name-title">基金全名</view>
+      <view class="full-name-text">{{currentFundName}}</view>
+      <view class="full-name-code">{{currentFundCode}}</view>
+      <view class="full-name-close" bindtap="onHideFullName">关闭</view>
+    </view>
+  </view>
+</view>

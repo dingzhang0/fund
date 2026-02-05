@@ -1,0 +1,14 @@
+/* app.wxss - 简化版 */
+
+/* 全局样式重置 */
+page {
+  background-color: #f7f9fb;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Helvetica, sans-serif;
+  color: #333;
+}
+
+/* 文本截断 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
