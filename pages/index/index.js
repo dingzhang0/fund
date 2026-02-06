@@ -8,7 +8,56 @@ Page({
     isLoading: false,
     refreshInterval: 3000, // 3秒刷新
     refreshTimer: null,
-    isValidCode: false // 代码是否有效
+    isValidCode: false, // 代码是否有效
+    showChart: false, // 是否显示走势图弹窗
+    currentChartFund: null, // 当前查看走势图的基金信息
+    chartImageUrl: '' // 走势图图片地址
+  },
+
+  onShowChart(e) {
+    const index = e.currentTarget.dataset.index;
+    const fund = this.data.fundList[index];
+    
+    // 构建走势图图片地址（注意：这是一个示例地址，可能需要验证或调整）
+    // 天天基金常见的实时走势图地址格式
+    const chartUrl = `https://j4.dfcfw.com/charts/pic6/${fund.fundcode}.png?x=${Date.now()}`;
+    this.setData({
+      showChart: true,
+      currentChartFund: {
+        name: fund.name,
+        code: fund.fundcode,
+        gszzl: fund.gszzl,
+        rise: fund.rise,
+        gztime: fund.gztime
+      },
+      chartImageUrl: chartUrl
+    });
+    
+    console.log(`显示基金 ${fund.fundcode} 走势图，地址: ${chartUrl}`);
+  },
+  // 隐藏走势图
+  onHideChart() {
+    this.setData({
+      showChart: false,
+      currentChartFund: null,
+      chartImageUrl: ''
+    });
+  },
+
+  // 走势图图片加载完成
+  onChartImageLoad(e) {
+    console.log('走势图图片加载成功', e);
+  },
+
+  // 走势图图片加载失败
+  onChartImageError(e) {
+    console.error('走势图图片加载失败', e);
+    // 可以在这里设置一个备用图片或错误提示
+    wx.showToast({
+      title: '走势图加载失败',
+      icon: 'none',
+      duration: 2000
+    });
   },
 
   onLoad() {

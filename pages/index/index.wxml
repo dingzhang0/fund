@@ -63,26 +63,30 @@
             </view>
             
             <!-- 第三列：操作 -->
-            <view class="cell fund-actions">
-              <view class="cell-content">
-                <view class="action-buttons">
-                  <view 
-                    class="action-btn set-top {{item.isTop ? 'active' : ''}}" 
-                    data-index="{{index}}"
-                    bindtap="{{item.isTop ? 'onCancelTop' : 'onSetTop'}}"
-                  >
-                    {{item.isTop ? '取消置顶' : '置顶'}}
-                  </view>
-                  <view 
-                    class="action-btn delete" 
-                    data-index="{{index}}"
-                    bindtap="onDeleteFund"
-                  >
-                    删除
-                  </view>
-                </view>
-              </view>
-            </view>
+            <!-- 第三列：操作 -->
+<view class="cell fund-actions">
+  <view class="cell-content">
+    <view class="action-buttons">
+      <!-- 原有的置顶和删除按钮 -->
+      <view class="action-btn set-top {{item.isTop ? 'active' : ''}}" 
+            data-index="{{index}}"
+            bindtap="{{item.isTop ? 'onCancelTop' : 'onSetTop'}}">
+        {{item.isTop ? '取消置顶' : '置顶'}}
+      </view>
+      <view class="action-btn delete" 
+            data-index="{{index}}"
+            bindtap="onDeleteFund">
+        删除
+      </view>
+      <!-- 新增的走势图按钮 -->
+      <view class="action-btn chart" 
+            data-index="{{index}}"
+            bindtap="onShowChart">
+        走势
+      </view>
+    </view>
+  </view>
+</view>
           </view>
         </block>
       </block>
@@ -119,4 +123,39 @@
       <view class="full-name-close" bindtap="onHideFullName">关闭</view>
     </view>
   </view>
+  <!-- 走势图弹窗层 -->
+<view wx:if="{{showChart && currentChartFund}}" 
+      class="chart-layer" 
+      bindtap="onHideChart">
+  <view class="chart-content" catchtap="stopPropagation">
+    <view class="chart-header">
+      <view class="chart-title">
+        <text class="chart-fund-name">{{currentChartFund.name}}</text>
+        <text class="chart-fund-code">({{currentChartFund.code}})</text>
+      </view>
+      <view class="chart-price {{currentChartFund.rise > 0 ? 'positive' : currentChartFund.rise < 0 ? 'negative' : 'neutral'}}">
+        {{currentChartFund.gszzl}}%
+      </view>
+      <view class="chart-close" bindtap="onHideChart">×</view>
+    </view>
+    
+    <!-- 走势图图片区域 -->
+    <view class="chart-image-container">
+      <image wx:if="{{chartImageUrl}}" 
+             class="chart-image" 
+             src="{{chartImageUrl}}" 
+             mode="widthFix" 
+             binderror="onChartImageError" 
+             bindload="onChartImageLoad"></image>
+      <view wx:else class="chart-loading">
+        <text>走势图加载中...</text>
+      </view>
+    </view>
+    
+    <view class="chart-footer">
+      <text class="chart-update-time">更新于 {{currentChartFund.gztime}}</text>
+      <text class="chart-tips">数据来源：天天基金网</text>
+    </view>
+  </view>
+</view>
 </view>

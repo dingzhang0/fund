@@ -483,3 +483,143 @@
     font-size: 26rpx;
   }
 }
+
+/* 走势图按钮样式 */
+.action-btn.chart {
+  color: #722ed1;
+  background-color: #f9f0ff;
+  border: 1rpx solid #d3adf7;
+}
+
+/* 走势图弹窗层样式 */
+.chart-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.chart-content {
+  background-color: white;
+  border-radius: 20rpx;
+  width: 90%;
+  max-width: 700rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+.chart-header {
+  padding: 30rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 1rpx solid #dee2e6;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-fund-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart-fund-code {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 12rpx;
+}
+
+.chart-price {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin: 0 20rpx;
+  flex-shrink: 0;
+}
+
+.chart-close {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #333;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 10;
+  transition: all 0.2s;
+}
+
+.chart-close:active {
+  background-color: rgba(0, 0, 0, 0.2);
+  transform: scale(0.95);
+}
+
+.chart-image-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400rpx;
+  padding: 30rpx;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.chart-image {
+  width: 100%;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.chart-loading {
+  padding: 60rpx;
+  font-size: 28rpx;
+  color: #8c8c8c;
+}
+
+.chart-footer {
+  padding: 20rpx 30rpx;
+  background-color: #f8f9fa;
+  border-top: 1rpx solid #dee2e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-update-time {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.chart-tips {
+  font-size: 22rpx;
+  color: #999;
+}
